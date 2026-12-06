@@ -1,31 +1,50 @@
-# Algorithme - commander
+## Partie 2: algorithme de la commande
 
-## Pseudo-code
+### Pseudo-code
+ALGORITHME PrixCommande
+VARIABLES
+  nb, i, quantite : entier
+  prix, total, remise, livraison, aPayer : réel
+DÉBUT
+  LIRE nb
+  total ← 0
+  POUR i DE 1 À nb FAIRE
+    LIRE prix
+    LIRE quantite
+    total ← total + prix * quantite
+  FIN POUR
 
-Fonction commander(produits, id, quantite)
-  produit = chercher produit avec id dans produits
-  Si produit introuvable
-    Retourner "Produit introuvable"
-  Sinon Si quantite > produit.stock
-    Retourner "Stock insuffisant"
-  Sinon
-    produit.stock = produit.stock - quantite
-    total = produit.prix * quantite
-    Retourner "Commande validée : " + total + " DH"
-  Fin Si
-Fin Fonction
+  SI total >= 500 ALORS
+    remise ← total * 0.10
+  SINON SI total >= 300 ALORS
+    remise ← total * 0.05
+  SINON
+    remise ← 0
+  FIN SI
 
-## Trace
+  SI (total - remise) < 200 ALORS
+    livraison ← 30
+  SINON
+    livraison ← 0
+  FIN SI
 
-| Etape | id | quantite | stock avant | test | resultat | stock apres |
-|---|---|---|---|---|---|---|
-| 1 | 99 | 1 | - | produit introuvable | Produit introuvable | - |
-| 2 | 3 | 1 | 0 | 1 > 0 | Stock insuffisant | 0 |
-| 3 | 4 | 10 | 5 | 10 > 5 | Stock insuffisant | 5 |
-| 4 | 4 | 2 | 5 | 2 <= 5 | Commande validée : 220 DH | 3 |
+  aPayer ← total - remise + livraison
+  AFFICHER "Total :", total
+  AFFICHER "Remise :", remise
+  AFFICHER "Livraison :", livraison
+  AFFICHER "À payer :", aPayer
+FIN
 
-## Tests
-
-1. commander(produits, 99, 1) -> Produit introuvable
-2. commander(produits, 3, 1) -> Stock insuffisant
-3. commander(produits, 4, 2) -> Commande validée : 220 DH
+### Tableau de suivi
+Commande: 2 produits. Produit 1: 120 DH × 2. Produit 2: 72 DH × 1.
+| Instruction | nb | i | prix | quantite | total | remise | livraison | aPayer |
+|---|---|---|---|---|---|---|---|---|
+| LIRE nb | 2 | - | - | - | - | - | - | - |
+| total ← 0 | 2 | - | - | - | 0 | - | - | - |
+| POUR i=1, LIRE prix, quantite | 2 | 1 | 120 | 2 | 0 | - | - | - |
+| total ← total + prix * quantite | 2 | 1 | 120 | 2 | 240 | - | - | - |
+| POUR i=2, LIRE prix, quantite | 2 | 2 | 72 | 1 | 240 | - | - | - |
+| total ← total + prix * quantite | 2 | 2 | 72 | 1 | 312 | - | - | - |
+| calcul remise (5%) | 2 | 2 | 72 | 1 | 312 | 15.6 | - | - |
+| calcul livraison | 2 | 2 | 72 | 1 | 312 | 15.6 | 0 | - |
+| aPayer ← total - remise + livraison | 2 | 2 | 72 | 1 | 312 | 15.6 | 0 | 296.4 |
